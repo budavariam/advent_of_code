@@ -16,3 +16,4 @@ I omit my input.txt files from the repository.
 | [2023](./2023/) | Python     | 3.11    |
 | [2024](./2024/) | Python     | 3.11    |
 | [2025](./2025/) | Python     | 3.11    |
+| [2026](./2026/) | Rust       | 2024    |

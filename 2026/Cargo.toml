@@ -1,0 +1,25 @@
+[package]
+name = "aoc2026"
+version = "0.1.0"
+edition.workspace = true
+
+[workspace]
+resolver = "3"
+# Managed by init.sh: keep one member per line between the markers.
+members = [
+    # members:begin
+    # members:end
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+aoc2026 = { path = "." }
+itertools = "0.14.0"
+num = "0.4.3"
+regex = "1.12.4"
+
+[dependencies]
+itertools.workspace = true
