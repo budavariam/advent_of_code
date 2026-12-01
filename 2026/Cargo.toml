@@ -9,6 +9,7 @@ resolver = "3"
 members = [
     # members:begin
     "01_1",
+    "01_2",
     # members:end
 ]
 
