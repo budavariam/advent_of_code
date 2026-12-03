@@ -73,7 +73,7 @@ edition.workspace = true
 
 [dependencies]
 aoc2026.workspace = true
-itertools.workspace = true
+
 EOF
 
 cat > "${target_dir}/input.txt" <<'EOF'
