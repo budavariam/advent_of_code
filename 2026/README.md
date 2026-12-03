@@ -22,6 +22,7 @@ part is its own workspace member crate in `${day}_${part}/` (package name
 | **Test** selected solution                | `make test DAY=${day}_${part}`   |
 | **Format** / **lint** / **check** a day   | `make fmt DAY=${day}_${part}` (same for `lint`, `validate`) |
 | **Format** / **lint** / **check** the year | `make fmt` / `make lint` / `make validate` |
+| **Auto-fix** lint / validate findings      | add `FIX=1`, e.g. `make validate FIX=1` |
 | **Clean build output** (whole year)       | `make cleanup`                   |
 | **List targets**                          | `make` / `make help`             |
 

@@ -15,9 +15,8 @@ fn solution(input: &str) -> String {
         .into_iter()
         .take(3)
         .map(|(key, _count)| *key)
-        .fold(1, |a, b| {
-            a * b
-        }).to_string()
+        .product::<u64>()
+        .to_string()
 }
 
 fn main() {

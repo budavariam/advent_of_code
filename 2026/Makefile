@@ -4,16 +4,20 @@
 #   make run DAY=01_1 [PROD=1]   # DAY optional: defaults to latest
 #   make test DAY=01_1           # DAY optional: defaults to latest
 #   make cleanup                 # cleans the whole year
-#   make fmt|lint|validate [DAY=01_1]  # DAY optional: whole year
+#   make fmt|lint|validate [DAY=01_1] [FIX=1]  # DAY optional: whole year; FIX=1 applies suggested fixes
 
 DAY ?=
 PROD ?=
+FIX ?=
 
 day_num = $(word 1,$(subst _, ,$(DAY)))
 day_part = $(word 2,$(subst _, ,$(DAY)))
 # Per-day crate when DAY is set, whole year otherwise.
 fmt_scope = $(if $(DAY),-p d$(DAY),--all)
 lint_scope = $(if $(DAY),-p d$(DAY),--workspace)
+# FIX=1: rustfmt rewrites instead of --check; clippy applies machine-applicable suggestions.
+fmt_check = $(if $(FIX),,--check)
+clippy_fix = $(if $(FIX),--fix --allow-dirty --allow-staged)
 
 .DEFAULT_GOAL := help
 .PHONY: help init edit run test cleanup fmt lint validate
@@ -43,9 +47,9 @@ cleanup: ## Clean build output for the whole year
 fmt: ## Format code (DAY optional: whole year)
 	cargo fmt $(fmt_scope)
 
-lint: ## Clippy, warnings as errors (DAY optional: whole year)
-	cargo clippy $(lint_scope) --all-targets -- -D warnings
+lint: ## Clippy, warnings as errors (DAY optional: whole year; FIX=1 applies fixes)
+	cargo clippy $(lint_scope) --all-targets $(clippy_fix) -- -D warnings
 
-validate: ## Check formatting and clippy (DAY optional: whole year)
-	cargo fmt $(fmt_scope) --check
-	cargo clippy $(lint_scope) --all-targets -- -D warnings
+validate: ## Check formatting and clippy (DAY optional: whole year; FIX=1 applies fixes)
+	cargo fmt $(fmt_scope) $(fmt_check)
+	cargo clippy $(lint_scope) --all-targets $(clippy_fix) -- -D warnings
