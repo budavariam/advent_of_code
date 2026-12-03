@@ -1,0 +1,8 @@
+[package]
+name = "d02_1"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aoc2026.workspace = true
+
