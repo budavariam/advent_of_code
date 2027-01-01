@@ -2,11 +2,12 @@
 #   make init DAY=01_1
 #   make edit DAY=01_1           # input.txt, main.rs, main_tests.rs in nvim tabs
 #   make run DAY=01_1 [PROD=1]   # DAY optional: defaults to latest
-#   make test DAY=01_1           # DAY optional: defaults to latest
+#   make test DAY=01_1 [EX=1-3]  # DAY optional: defaults to latest; EX: 2, 1-3, 1,4-5
 #   make cleanup                 # cleans the whole year
 #   make fmt|lint|validate [DAY=01_1] [FIX=1]  # DAY optional: whole year; FIX=1 applies suggested fixes
 
 DAY ?=
+EX ?=
 PROD ?=
 FIX ?=
 
@@ -38,8 +39,8 @@ edit: ## Open input, main and tests in nvim tabs (DAY=01_1 required)
 run: ## Run a solution (DAY optional: latest; PROD=1 for release)
 	./start.sh $(DAY) $(if $(PROD),--prod)
 
-test: ## Test a solution (DAY optional: latest)
-	./test.sh $(DAY)
+test: ## Test a solution (DAY optional: latest; EX=1-3 selects examples)
+	./test.sh "$(DAY)" "$(EX)"
 
 cleanup: ## Clean build output for the whole year
 	./cleanup.sh

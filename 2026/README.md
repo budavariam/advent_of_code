@@ -20,6 +20,7 @@ part is its own workspace member crate in `${day}_${part}/` (package name
 | **Run** selected solution in release mode | `make run DAY=${day}_${part} PROD=1` |
 | **Test** latest solution                  | `make test`                      |
 | **Test** selected solution                | `make test DAY=${day}_${part}`   |
+| **Test** selected examples                | `make test DAY=${day}_${part} EX=1-3` |
 | **Format** / **lint** / **check** a day   | `make fmt DAY=${day}_${part}` (same for `lint`, `validate`) |
 | **Format** / **lint** / **check** the year | `make fmt` / `make lint` / `make validate` |
 | **Auto-fix** lint / validate findings      | add `FIX=1`, e.g. `make validate FIX=1` |
@@ -30,6 +31,7 @@ The targets wrap `./init.sh`, `./start.sh`, `./test.sh` and `./cleanup.sh`.
 
 * `${day}`: number from `01` to `25` (or actual latest). Padded to 2 decimal places.
 * `${part}`: `1` or `2` depending on what part do you want to check.
+* `EX`: example selection for `make test`: `2`, `1-3`, or `1,4-5` (default: all).
 
 Part 2 is copied from part 1 when it exists, with the package renamed.
 
@@ -39,5 +41,6 @@ Examples:
 make init DAY=02_1
 make init DAY=02_2
 make test DAY=02_1
+make test DAY=02_1 EX=1,3-4
 make run DAY=02_2 PROD=1
 ```

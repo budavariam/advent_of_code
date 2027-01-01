@@ -14,7 +14,6 @@ name = "d01_1"
 version = "0.1.0"
 dependencies = [
  "aoc2026",
- "itertools",
 ]
 
 [[package]]
@@ -22,7 +21,27 @@ name = "d01_2"
 version = "0.1.0"
 dependencies = [
  "aoc2026",
- "itertools",
+]
+
+[[package]]
+name = "d02_1"
+version = "0.1.0"
+dependencies = [
+ "aoc2026",
+]
+
+[[package]]
+name = "d02_2"
+version = "0.1.0"
+dependencies = [
+ "aoc2026",
+]
+
+[[package]]
+name = "d03_1"
+version = "0.1.0"
+dependencies = [
+ "aoc2026",
 ]
 
 [[package]]

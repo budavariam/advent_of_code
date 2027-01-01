@@ -10,6 +10,9 @@ members = [
     # members:begin
     "01_1",
     "01_2",
+    "02_1",
+    "02_2",
+    "03_1",
     # members:end
 ]
 
@@ -20,8 +23,7 @@ edition = "2024"
 [workspace.dependencies]
 aoc2026 = { path = "." }
 itertools = "0.14.0"
-num = "0.4.3"
-regex = "1.12.4"
+# regex = "1.12.4"
 
 [dependencies]
 itertools.workspace = true
